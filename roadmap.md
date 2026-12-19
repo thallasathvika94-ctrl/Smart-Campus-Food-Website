@@ -1,6 +1,6 @@
 # Roadmap
 
-- [ ] Student screens: menu, cart, checkout, live tracking, history, feedback, queue
-- [ ] Staff dashboard: incoming orders, status steps, availability
-- [ ] Admin: dashboard, food and categories, reports, accounts
-- [ ] Check the full order flow with student, staff and admin accounts
+- [x] Student screens: menu, cart, checkout, live tracking, history, feedback, queue
+- [x] Staff dashboard: incoming orders, status steps, availability
+- [x] Admin: dashboard, food and categories, reports, accounts
+- [ ] Walk through the full order flow signed in as student, staff and admin (waiting on a signed-in check; the test account was declined)
