@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Stack is TanStack Start + Lovable Cloud (the owner accepted this in place of Flask, Node/Socket.IO and MySQL); do not add a separate backend server.
+- Orders are written only through database functions (`place_order`, `update_order_status`, `cancel_order`): they keep each order atomic and price it from stored menu prices. Never insert or update `orders`, `queue`, `payments` or `order_items` from app code.
+- Live updates use Lovable Cloud realtime on `orders` and `queue`, subscribed once in the signed-in layout (`src/hooks/use-live-updates.ts`), which invalidates the `["orders"]`, `["queue"]` and `["admin"]` query keys.
+- Signed-in pages live under `src/routes/_authenticated/` (client-rendered) and read data with the browser client under row-level security; only account management needing the admin client uses server functions.
